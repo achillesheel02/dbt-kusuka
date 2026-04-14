@@ -1,0 +1,12 @@
+name: 'dbt_kusuka'
+version: '0.1.0'
+config-version: 2
+
+require-dbt-version: [">=1.0.0", "<2.0.0"]
+
+vars:
+  # Strand Spec v1.1 thresholds
+  kusuka_eps_converge: 0.005   # = (exact match)
+  kusuka_eps_warn: 0.025       # ~ (close enough)
+  kusuka_eps_fail: 0.125       # X (failure)
+  kusuka_eps_zero: 0.000000001 # numerical zero
