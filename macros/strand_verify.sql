@@ -22,8 +22,14 @@
 {% macro strand_verify(relation_a, relation_b, join_key, compare_columns) %}
 
 {%- set join_keys = [join_key] if join_key is string else join_key -%}
-{%- set join_clause = join_keys | map('regex_replace', '(.*)', 'a.\\1 = b.\\1') | join(' and ') -%}
-{%- set key_select = join_keys | map('regex_replace', '(.*)', 'coalesce(a.\\1, b.\\1) as \\1') | join(', ') -%}
+{%- set join_parts = [] -%}
+{%- set key_parts = [] -%}
+{%- for k in join_keys -%}
+    {%- do join_parts.append('a.' ~ k ~ ' = b.' ~ k) -%}
+    {%- do key_parts.append('coalesce(a.' ~ k ~ ', b.' ~ k ~ ') as ' ~ k) -%}
+{%- endfor -%}
+{%- set join_clause = join_parts | join(' and ') -%}
+{%- set key_select = key_parts | join(', ') -%}
 
 {% for col in compare_columns %}
 select
